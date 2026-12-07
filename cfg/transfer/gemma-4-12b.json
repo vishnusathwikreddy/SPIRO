@@ -1,0 +1,60 @@
+{
+  "model": "google/gemma-4-12B-it",
+  "gpus": "0,1",
+  "probes": {
+    "batch_size": 4096
+  },
+  "twohead": {
+    "layer": 36,
+    "batch_size": 4096
+  },
+  "reward": {
+    "claim_floor": 0.2,
+    "theta": 0.4,
+    "risk_lambda": 0.1,
+    "risk_tau": 0.25
+  },
+  "grpo": {
+    "reward": "spiro",
+    "length_control": "prefix",
+    "steps": 300,
+    "max_completion_length": 180,
+    "lr": 2e-05,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "processes": 1,
+    "grad_accum": 4,
+    "reward_device": "cuda:1",
+    "colocate_reward": false
+  },
+  "transfer": {
+    "docci": {
+      "train_manifest": "new_data/docci/train3000.json",
+      "test_manifest": "new_data/docci/test300.json",
+      "test_judge": {
+        "sys_file": "src/extract/judge_v3_nohedge.txt"
+      },
+      "seeds": [
+        44
+      ],
+      "test_main_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "openimages": {
+      "train_manifest": "new_data/openimages/train3000.json",
+      "test_manifest": "new_data/openimages/test300.json",
+      "test_judge": {
+        "sys_file": "src/extract/judge_v3_nohedge.txt"
+      },
+      "seeds": [
+        44
+      ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "model": "google/gemma-4-12B-it",
+  "gpus": "0,1",
+  "probes": {
+    "batch_size": 4096
+  },
+  "twohead": {
+    "layer": 36,
+    "batch_size": 4096
+  },
+  "reward": {
+    "claim_floor": 0.2,
+    "theta": 0.4,
+    "risk_lambda": 0.1,
+    "risk_tau": 0.25
+  },
+  "grpo": {
+    "reward": "spiro",
+    "length_control": "prefix",
+    "steps": 300,
+    "max_completion_length": 180,
+    "lr": 2e-05,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "processes": 1,
+    "grad_accum": 4,
+    "reward_device": "cuda:1",
+    "colocate_reward": false
+  }
+}

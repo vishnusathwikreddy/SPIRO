@@ -1,0 +1,59 @@
+{
+  "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "gpus": "0",
+  "rollout": {
+    "max_pixels": 1003520
+  },
+  "twohead": {
+    "layer": 21
+  },
+  "reward": {
+    "claim_floor": 0.35,
+    "theta": 0.3,
+    "risk_lambda": 0.1,
+    "risk_tau": 0.35
+  },
+  "grpo": {
+    "reward": "spiro",
+    "length_control": "prefix",
+    "steps": 300,
+    "max_completion_length": 200,
+    "lr": 2e-05,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "processes": 1,
+    "grad_accum": 4,
+    "reward_device": "cuda:0",
+    "colocate_reward": true
+  },
+  "transfer": {
+    "docci": {
+      "train_manifest": "new_data/docci/train3000.json",
+      "test_manifest": "new_data/docci/test300.json",
+      "test_judge": {
+        "sys_file": "src/extract/judge_v3_nohedge.txt"
+      },
+      "seeds": [
+        44
+      ],
+      "test_main_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "openimages": {
+      "train_manifest": "new_data/openimages/train3000.json",
+      "test_manifest": "new_data/openimages/test300.json",
+      "test_judge": {
+        "sys_file": "src/extract/judge_v3_nohedge.txt"
+      },
+      "seeds": [
+        44
+      ]
+    }
+  }
+}

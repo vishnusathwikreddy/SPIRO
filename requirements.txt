@@ -1,0 +1,37 @@
+# The versions the paper's runs used (Python 3.12, CUDA 12.8, 48 GB NVIDIA GPUs).
+#
+# torch must match your CUDA build. Install it FIRST, from the PyTorch index:
+#   pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cu128
+# then: pip install -r requirements.txt
+#
+# Gemma 4 12B needs a newer transformers than the other four models (5.5.0 does not know the
+# model). Use a second environment with the same packages and transformers==5.20.2 for it.
+
+torch==2.10.0
+torchvision==0.25.0
+
+transformers==5.5.0
+trl==0.29.1
+peft==0.18.1
+accelerate==1.15.0
+datasets==5.1.0
+safetensors==0.8.0
+huggingface-hub==1.33.0
+qwen-vl-utils==0.0.14
+
+# rollout_acts.py generation backend
+vllm==0.17.1
+
+numpy==2.2.6
+pyyaml==6.0.3
+scipy==1.17.0
+scikit-learn==1.8.0
+pyarrow==26.0.0
+pillow==13.0.0
+requests==2.34.2
+
+# judging (src/extract/judge_openai.py, src/extract/judge_batch.py)
+openai==2.24.0
+python-dotenv==1.2.4
+
+pytest==9.1.1

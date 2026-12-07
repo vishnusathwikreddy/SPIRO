@@ -1,0 +1,56 @@
+{
+  "model": "llava-hf/llava-1.5-13b-hf",
+  "gpus": "0,1,2",
+  "twohead": {
+    "layer": 30
+  },
+  "reward": {
+    "claim_floor": 0.1,
+    "theta": 0.45,
+    "risk_lambda": 0.1,
+    "risk_tau": 0.35
+  },
+  "grpo": {
+    "reward": "spiro",
+    "length_control": "prefix",
+    "steps": 300,
+    "max_completion_length": 200,
+    "lr": 2e-05,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "processes": 2,
+    "grad_accum": 2,
+    "reward_device": "cuda:2",
+    "colocate_reward": false
+  },
+  "transfer": {
+    "docci": {
+      "train_manifest": "new_data/docci/train3000.json",
+      "test_manifest": "new_data/docci/test300.json",
+      "test_judge": {
+        "sys_file": "src/extract/judge_v3_nohedge.txt"
+      },
+      "seeds": [
+        44
+      ],
+      "test_main_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "openimages": {
+      "train_manifest": "new_data/openimages/train3000.json",
+      "test_manifest": "new_data/openimages/test300.json",
+      "test_judge": {
+        "sys_file": "src/extract/judge_v3_nohedge.txt"
+      },
+      "seeds": [
+        44
+      ]
+    }
+  }
+}

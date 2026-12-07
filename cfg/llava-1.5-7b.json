@@ -1,0 +1,29 @@
+{
+  "model": "llava-hf/llava-1.5-7b-hf",
+  "gpus": "0",
+  "twohead": {
+    "layer": 24
+  },
+  "reward": {
+    "claim_floor": 0.1,
+    "theta": 0.5,
+    "risk_lambda": 0.1,
+    "risk_tau": 0.35
+  },
+  "grpo": {
+    "reward": "spiro",
+    "length_control": "prefix",
+    "steps": 300,
+    "max_completion_length": 200,
+    "lr": 2e-05,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "processes": 1,
+    "grad_accum": 4,
+    "reward_device": "cuda:0",
+    "colocate_reward": true
+  }
+}

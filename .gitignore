@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+
+# downloaded images and annotations (the manifests are tracked)
+new_data/raw/
+new_data/coco_train2014/
+new_data/coco_val2014/
+new_data/docci/images/
+new_data/docci/train3000_images/
+new_data/openimages/images/
+new_data/openimages/train3000_images/
+
+# runs, checkpoints and rollouts (the default PROBE_STORE)
+store/
