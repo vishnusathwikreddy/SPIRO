@@ -4,7 +4,7 @@
 hidden states and uses them as span-level rewards for GRPO fine-tuning. No judge, detector or
 annotation is queried during RL, so the policy can be trained on unlabelled images.
 
-[Models (Hugging Face)](https://huggingface.co/sathwikreddy0400)
+[Models (Hugging Face)](https://huggingface.co/collections/sathwikreddy0400/spiro-6b1719fd1aeab07e4ac87126)
 
 The method has two stages:
 
