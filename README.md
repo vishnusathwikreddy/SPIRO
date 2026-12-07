@@ -4,7 +4,7 @@
 hidden states and uses them as span-level rewards for GRPO fine-tuning. No judge, detector or
 annotation is queried during RL, so the policy can be trained on unlabelled images.
 
-[Paper (arXiv)](<arXiv link>) · [Models (Hugging Face)](https://huggingface.co/<hf-user>)
+[Models (Hugging Face)](https://huggingface.co/sathwikreddy0400)
 
 The method has two stages:
 
@@ -26,16 +26,16 @@ One LoRA adapter per model and its reward probe (`reward_probe.pt`):
 
 | Model | Hugging Face | Base model licence |
 |---|---|---|
-| Qwen2.5-VL-3B-Instruct | [`<hf-user>/SPIRO-Qwen2.5-VL-3B`](https://huggingface.co/<hf-user>/SPIRO-Qwen2.5-VL-3B) | Qwen Research |
-| Qwen2.5-VL-7B-Instruct | [`<hf-user>/SPIRO-Qwen2.5-VL-7B`](https://huggingface.co/<hf-user>/SPIRO-Qwen2.5-VL-7B) | Apache 2.0 |
-| LLaVA-1.5-7B | [`<hf-user>/SPIRO-LLaVA-1.5-7B`](https://huggingface.co/<hf-user>/SPIRO-LLaVA-1.5-7B) | Llama 2 |
-| LLaVA-1.5-13B | [`<hf-user>/SPIRO-LLaVA-1.5-13B`](https://huggingface.co/<hf-user>/SPIRO-LLaVA-1.5-13B) | Llama 2 |
-| Gemma 4 12B | [`<hf-user>/SPIRO-Gemma-4-12B`](https://huggingface.co/<hf-user>/SPIRO-Gemma-4-12B) | Apache 2.0 |
+| Qwen2.5-VL-3B-Instruct | [`sathwikreddy0400/SPIRO-Qwen2.5-VL-3B`](https://huggingface.co/sathwikreddy0400/SPIRO-Qwen2.5-VL-3B) | Qwen Research |
+| Qwen2.5-VL-7B-Instruct | [`sathwikreddy0400/SPIRO-Qwen2.5-VL-7B`](https://huggingface.co/sathwikreddy0400/SPIRO-Qwen2.5-VL-7B) | Apache 2.0 |
+| LLaVA-1.5-7B | [`sathwikreddy0400/SPIRO-LLaVA-1.5-7B`](https://huggingface.co/sathwikreddy0400/SPIRO-LLaVA-1.5-7B) | Llama 2 |
+| LLaVA-1.5-13B | [`sathwikreddy0400/SPIRO-LLaVA-1.5-13B`](https://huggingface.co/sathwikreddy0400/SPIRO-LLaVA-1.5-13B) | Llama 2 |
+| Gemma 4 12B | [`sathwikreddy0400/SPIRO-Gemma-4-12B`](https://huggingface.co/sathwikreddy0400/SPIRO-Gemma-4-12B) | Apache 2.0 |
 
 Caption images with an adapter (greedy; the base model is read from the adapter):
 
 ```bash
-python caption_with_adapter.py --adapter <hf-user>/SPIRO-Qwen2.5-VL-3B image.jpg
+python caption_with_adapter.py --adapter sathwikreddy0400/SPIRO-Qwen2.5-VL-3B image.jpg
 python caption_with_adapter.py --model Qwen/Qwen2.5-VL-3B-Instruct --base-only image.jpg   # for comparison
 ```
 
