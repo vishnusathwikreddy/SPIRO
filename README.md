@@ -212,8 +212,6 @@ otherwise; a relative change is the mean of the per-seed changes.
 
 `src/eval/show_judge.py` prints a caption with the judge's flagged spans marked.
 
-Not included: the baselines, the HaloQuest evaluation and the human study of the judge.
-
 ## Tests
 
 ```bash
