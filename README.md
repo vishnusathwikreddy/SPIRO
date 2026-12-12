@@ -1,4 +1,4 @@
-# SPIRO: Mitigating Hallucinations in Vision-Language Models using Probes as Rewards
+# SPIRO: Probe-Guided Reinforcement Learning for Vision-Language Models
 
 **SPIRO** (Self-Probe Internal Reward Optimisation) trains lightweight probes on a frozen VLM's own
 hidden states and uses them as span-level rewards for GRPO fine-tuning. No judge, detector or
@@ -223,10 +223,11 @@ The tests run on CPU in under a minute.
 ## Citation
 
 ```bibtex
-@article{spiro2026,
-  title   = {Mitigating Hallucinations in Vision-Language Models using Probes as Rewards},
-  author  = {<authors>},
-  journal = {arXiv preprint arXiv:<id>},
+@article{reddy2026spiro,
+  title   = {Probe-Guided Reinforcement Learning for Vision-Language Models},
+  author  = {Reddy, Sathwik and Rastogi, Arihant and K, Hari Aakash and Nguyen, Khai-Nguyen
+             and Kumaraguru, Ponnurangam and Agarwal, Chirag},
+  journal = {arXiv preprint},
   year    = {2026}
 }
 ```
